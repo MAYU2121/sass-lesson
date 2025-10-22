@@ -1,0 +1,47 @@
+@use "variable" as v;
+@use "mixin" as m;
+
+header {
+  height: 100px;
+  width: 400px;
+  background: v.$navy;
+  ul {
+    @include m.colorbox();
+    justify-content: end;
+    padding: 20px;
+    padding-right: 20px;
+    li {
+      width: 40px;
+      border: 10px solid v.$white;
+    }
+  }
+}
+
+main {
+  height: 250px;
+  display: flex;
+  .sidebar {
+    width: 150px;
+    background-color: v.$green;
+  }
+  .main {
+    width: 250px;
+    background-color: v.$red;
+    ul {
+      @include m.colorbox();
+      flex-direction: column;
+      padding-top: 40px;
+      padding-left: 40px;
+      li {
+        width: 140px;
+        border: 5px solid v.$white;
+      }
+    }
+  }
+}
+
+footer {
+  height: 100px;
+  width: 400px;
+  background: v.$brown;
+}
