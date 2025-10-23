@@ -1,9 +1,6 @@
 @use "variable" as v;
 
 @mixin colorbox() {
-  display: flex;
-  gap: 10px;
-  list-style: none;
   li {
     height: 40px;
 
