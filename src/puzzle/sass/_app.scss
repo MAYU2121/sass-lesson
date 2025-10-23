@@ -7,44 +7,45 @@ header {
 
   background: v.$navy;
   ul {
-    @include m.colorbox();
-    display: flex;
-    gap: 10px;
-    list-style: none;
+    @include m.flexbox();
     justify-content: end;
     padding: 20px;
     padding-right: 20px;
     li {
+      @include m.colorbox();
       width: 40px;
       border: 10px solid v.$white;
     }
   }
 }
 
+.container {
+  display: flex;
+  flex-direction: row-reverse;
+  width: fit-content;
+}
+
 main {
   height: 250px;
+  width: 250px;
   display: flex;
-  .sidebar {
-    width: 150px;
-    background-color: v.$green;
-  }
-  .main {
-    width: 250px;
-    background-color: v.$red;
-    ul {
+  background-color: v.$red;
+  ul {
+    @include m.flexbox();
+    flex-direction: column;
+    padding-top: 40px;
+    padding-left: 40px;
+    li {
       @include m.colorbox();
-      display: flex;
-      gap: 10px;
-      list-style: none;
-      flex-direction: column;
-      padding-top: 40px;
-      padding-left: 40px;
-      li {
-        width: 140px;
-        border: 5px solid v.$white;
-      }
+      width: 140px;
+      border: 5px solid v.$white;
     }
   }
+}
+
+.sidebar {
+  width: 150px;
+  background-color: v.$green;
 }
 
 footer {
