@@ -1,0 +1,19 @@
+@use "variable" as v;
+
+@mixin flexbox() {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+
+@mixin colorbox() {
+  height: 40px;
+
+  @each $listcolors in v.$classNames {
+    $index_key: index(v.$classNames, $listcolors);
+
+    &.list_#{$listcolors} {
+      background-color: nth(v.$buttonColor, $index_key);
+    }
+  }
+}
